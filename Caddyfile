@@ -1,0 +1,6 @@
+:{$PORT:80} {
+    root * /app/public
+    @private path /includes/* /database.sql /Dockerfile.vercel /Caddyfile /.*
+    respond @private 404
+    php_server
+}
