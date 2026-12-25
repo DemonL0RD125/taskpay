@@ -1,0 +1,9 @@
+:root { color-scheme: light; }
+.choice {
+  display: flex; flex-direction: column; justify-content: center; gap: .5rem;
+  min-height: 12rem; padding: 1.5rem; text-align: center;
+  background: #fff; border: 2px solid #cbd5e1; border-radius: 1rem;
+}
+.choice:hover { border-color: #2563eb; background: #eff6ff; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+header :focus-visible { outline-color: #fff; }

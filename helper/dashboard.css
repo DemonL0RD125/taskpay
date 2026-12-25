@@ -1,0 +1,7 @@
+/* Only what Tailwind classes do not cover. */
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
+dialog::backdrop { background: rgb(15 23 42 / .65); }
+body:has(dialog[open]) { overflow: hidden; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+header :focus-visible { outline-color: #fff; }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · TaskPay</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Development build of Tailwind. Replace with a compiled CSS file before launch. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme inline {
+      --color-page: var(--page);
+      --color-surface: var(--surface);
+      --color-ink: var(--ink);
+      --color-muted: var(--muted);
+      --color-line: var(--line);
+      --color-primary: var(--primary);
+    }
+    @layer components {
+      .input { @apply w-full min-h-12 px-3 rounded-lg border border-line bg-surface text-ink; }
+      .label { @apply block mb-1 text-sm font-semibold; }
+      .btn { @apply w-full min-h-12 flex items-center justify-center gap-2 rounded-lg font-semibold cursor-pointer active:brightness-90 disabled:opacity-60 disabled:cursor-progress; }
+      .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+      .link { @apply font-semibold text-primary underline underline-offset-4; }
+    }
+  </style>
+</head>
+<body class="bg-page text-ink font-sans">
+  <main class="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
+    <aside class="flex flex-col justify-center gap-10 bg-blue-700 px-6 py-4 text-white lg:px-12 lg:py-8">
+      <div class="@container mx-auto w-full max-w-lg">
+        <p class="text-xl font-extrabold tracking-tight">TaskPay</p>
+        <div class="hidden lg:block">
+          <p class="mt-8 whitespace-nowrap text-[8.6cqw] font-extrabold leading-tight tracking-tight [text-align-last:justify]">Local help, paid directly.</p>
+          <p class="mt-3 whitespace-nowrap text-[3cqw] text-blue-100 [text-align-last:justify]">Post a task or pick one up nearby. Pay by GCash or cash on hand.</p>
+          <div class="photos">
+            <img src="images/help1.png" alt="Two neighbors carrying a box together" width="400" height="150">
+            <img src="images/help2.png" alt="Two people cleaning a yard" width="400" height="150">
+            <img src="images/help3.png" alt="A helper handing a bag to an older neighbor" width="400" height="150">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="grid place-items-center px-4 py-6">
+      <div id="auth-view" class="w-full max-w-sm">
+        <h1 id="title" tabindex="-1" class="text-3xl font-bold tracking-tight">Welcome back</h1>
+        <p id="lead" class="mt-2 mb-6 text-muted">Log in with your Gmail account.</p>
+
+
+        <form id="form" method="post" novalidate>
+          <div class="mb-4" data-views="signup">
+            <label for="name" class="label">Full name</label>
+            <input id="name" autocomplete="name" class="input">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="mb-4" data-views="login signup forgot">
+            <label for="email" class="label">Gmail address</label>
+            <input id="email" type="email" autocomplete="off" readonly placeholder="you@gmail.com" class="input">
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="mb-4" data-views="login signup">
+            <div class="flex items-baseline justify-between gap-2">
+              <label for="password" class="label">Password</label>
+              <a href="#forgot" data-views="login" class="link text-sm">Forgot password?</a>
+            </div>
+            <div class="relative">
+              <input id="password" type="password" autocomplete="new-password" readonly class="input pr-20">
+              <button type="button" id="toggle" aria-pressed="false" aria-label="Show password" class="absolute inset-y-0 right-0 min-w-16 rounded-lg font-semibold text-primary cursor-pointer">Show</button>
+            </div>
+            <p class="error" id="password-error"></p>
+          </div>
+          <div class="mb-4" data-views="signup">
+            <label for="confirm" class="label">Confirm password</label>
+            <input id="confirm" type="password" autocomplete="new-password" class="input">
+            <p class="error" id="confirm-error"></p>
+          </div>
+          <p id="status" class="status" role="status"></p>
+          <button id="submit" class="btn btn-primary">Log in</button>
+        </form>
+
+        <p class="mt-4 text-center text-muted" data-views="login">New to TaskPay? <a href="#signup" class="link">Sign up</a></p>
+        <p class="mt-4 text-center text-muted" data-views="signup forgot">Already have an account? <a href="#login" class="link">Log in</a></p>
+
+        <p id="divider" class="my-4 flex items-center gap-3 text-muted before:flex-1 before:border-t before:border-line/50 after:flex-1 after:border-t after:border-line/50">or</p>
+        <button type="button" id="google" class="btn border border-line bg-surface hover:border-primary">
+          <svg aria-hidden="true" viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.5z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-7.9-6.2a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+
+      </div>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

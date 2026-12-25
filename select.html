@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose · TaskPay</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="select.css">
+</head>
+<body class="flex min-h-dvh flex-col bg-slate-100 text-slate-900">
+  <header class="flex items-center justify-between bg-blue-700 px-6 py-3 text-white">
+    <p class="text-xl font-extrabold tracking-tight">TaskPay</p>
+    <button type="button" id="logout" class="min-h-11 cursor-pointer rounded-lg px-4 font-semibold hover:bg-blue-800">Log out</button>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8">
+    <h1 class="text-center text-3xl font-bold tracking-tight">What do you want to do?</h1>
+    <p id="status" class="mt-2 text-center text-slate-600" role="status">You can switch anytime.</p>
+    <nav class="mt-8 grid gap-4 sm:grid-cols-2" aria-label="Choose a role">
+      <a href="helper/dashboard.html" class="choice">
+        <span class="text-2xl font-extrabold text-blue-700">Find Tasks</span>
+        <span class="text-slate-600">Help someone nearby and get paid.</span>
+      </a>
+      <a href="poster/dashboard.html" class="choice">
+        <span class="text-2xl font-extrabold text-blue-700">Ask for Help</span>
+        <span class="text-slate-600">Post a task and choose a helper.</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="select.js"></script>
+</body>
+</html>
